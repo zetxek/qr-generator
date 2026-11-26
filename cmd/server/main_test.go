@@ -725,8 +725,9 @@ func TestImageResponsesAreCacheable(t *testing.T) {
 			if rec.Code != http.StatusOK {
 				t.Fatalf("expected 200, got %d", rec.Code)
 			}
-			if got := rec.Header().Get("Cache-Control"); got == "" {
-				t.Error("expected a Cache-Control header, got none")
+			const wantCache = "public, max-age=86400, immutable"
+			if got := rec.Header().Get("Cache-Control"); got != wantCache {
+				t.Errorf("expected Cache-Control %q, got %q", wantCache, got)
 			}
 			if got := rec.Header().Get("ETag"); got == "" {
 				t.Error("expected an ETag header, got none")
